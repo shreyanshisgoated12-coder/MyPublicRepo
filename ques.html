@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do You Like Me?</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: #fff;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      margin-bottom: 2rem;
+      animation: popIn 1s ease forwards;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.7); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .btn-container {
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .yes {
+      background-color: #00c896;
+      color: white;
+    }
+
+    .no {
+      background-color: #ff4757;
+      color: white;
+      position: absolute;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .thankyou {
+      font-size: 3rem;
+      color: #fff;
+      text-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="question">Do you like me?</h1>
+  <div class="btn-container" id="buttons">
+    <button class="yes" onclick="sayYes()">Yes 💖</button>
+    <button class="no" id="noBtn" onmouseover="moveNo()">No 😢</button>
+  </div>
+
+  <script>
+    const question = document.getElementById("question");
+    const buttons = document.getElementById("buttons");
+    const noBtn = document.getElementById("noBtn");
+
+    function sayYes() {
+      question.textContent = "Thank you ❤️";
+      buttons.style.display = "none";
+      document.body.style.background = "linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%)";
+    }
+
+    function moveNo() {
+      const btnWidth = noBtn.offsetWidth;
+      const btnHeight = noBtn.offsetHeight;
+      const screenWidth = window.innerWidth;
+      const screenHeight = window.innerHeight;
+
+      // Keep button inside the visible area (with 20px margin)
+      const x = Math.random() * (screenWidth - btnWidth - 40) + 20;
+      const y = Math.random() * (screenHeight - btnHeight - 40) + 20;
+
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    }
+  </script>
+</body>
+</html>
