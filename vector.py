@@ -10,4 +10,3 @@ class Vector:
 r = Vector(2, 4, 6)
 m = Vector(3, 5, 7)
 print(r+m)
-print("This is changed")
